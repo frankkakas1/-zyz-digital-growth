@@ -1,20 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>ZYZ Digital Growth | Grow Your Business Digitally</title>
-
-<meta name="description" content="ZYZ Digital Growth helps businesses grow through social media marketing, content creation, digital advertising and brand development in Ghana.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
 <style>
 :root {
     --purple: #6025a8;
@@ -205,7 +188,7 @@ header {
 
 .trust-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 20px;
     text-align: center;
 }
@@ -248,13 +231,18 @@ section {
     color: var(--text);
 }
 
-/* ABOUT */
+/* ABOUT - Using named grid areas */
 
 .about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    grid-template-areas: "image content";
     align-items: center;
     gap: 55px;
+}
+
+.about-image {
+    grid-area: image;
 }
 
 .about-image img {
@@ -262,6 +250,10 @@ section {
     height: 450px;
     object-fit: cover;
     border-radius: 14px;
+}
+
+.about-content {
+    grid-area: content;
 }
 
 .about-content h2 {
@@ -289,7 +281,7 @@ section {
     margin-right: 10px;
 }
 
-/* SERVICES */
+/* SERVICES - Auto-fit Grid */
 
 .services-section {
     background: var(--light);
@@ -297,7 +289,7 @@ section {
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 22px;
 }
 
@@ -343,7 +335,7 @@ section {
     font-weight: 800;
 }
 
-/* PRICING */
+/* PRICING - Auto-fit + featured highlight */
 
 .pricing-section {
     background: white;
@@ -351,7 +343,7 @@ section {
 
 .pricing-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 22px;
     align-items: stretch;
 }
@@ -369,6 +361,8 @@ section {
 .price-card.featured {
     border: 2px solid var(--purple);
     box-shadow: 0 12px 35px rgba(96,37,168,.12);
+    transform: scale(1.03);
+    z-index: 2;
 }
 
 .popular {
@@ -430,7 +424,7 @@ section {
     text-align: center;
 }
 
-/* CONTENT CREATION FEATURE */
+/* CONTENT CREATION - Named areas */
 
 .content-feature {
     background: var(--light);
@@ -439,8 +433,17 @@ section {
 .content-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    grid-template-areas: "image text";
     gap: 45px;
     align-items: center;
+}
+
+.content-grid > div:first-child {
+    grid-area: image;
+}
+
+.content-text {
+    grid-area: text;
 }
 
 .content-grid img {
@@ -472,7 +475,7 @@ section {
 
 .why-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 25px;
 }
 
@@ -511,7 +514,7 @@ section {
     margin: 0 auto 25px;
 }
 
-/* CONTACT */
+/* CONTACT - Named areas */
 
 .contact-section {
     background: var(--light);
@@ -520,7 +523,16 @@ section {
 .contact-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    grid-template-areas: "info box";
     gap: 35px;
+}
+
+.contact-info {
+    grid-area: info;
+}
+
+.contact-box {
+    grid-area: box;
 }
 
 .contact-info h3 {
@@ -701,34 +713,43 @@ footer h4 {
         display: block;
     }
 
-    .about-grid,
-    .content-grid,
-    .contact-grid {
+    .about-grid {
         grid-template-columns: 1fr;
+        grid-template-areas: 
+            "image"
+            "content";
     }
 
-    .services-grid,
-    .pricing-grid,
-    .why-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .content-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "image"
+            "text";
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "info"
+            "box";
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
     }
 
     .hero {
         padding: 85px 0;
+    }
+
+    .price-card.featured {
+        transform: none;
     }
 }
 
 @media (max-width: 580px) {
     section {
         padding: 65px 0;
-    }
-
-    .services-grid,
-    .pricing-grid,
-    .why-grid,
-    .trust-grid,
-    .footer-grid {
-        grid-template-columns: 1fr;
     }
 
     .hero h1 {
@@ -753,663 +774,3 @@ footer h4 {
     }
 }
 </style>
-</head>
-
-<body>
-
-<header>
-    <div class="container navbar">
-
-        <a href="#home" class="logo">
-            ZYZ<span>.</span>
-            <small>DIGITAL GROWTH</small>
-        </a>
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
-            <i class="fas fa-bars"></i>
-        </button>
-
-        <nav class="nav-links" id="navLinks">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#packages">Packages</a>
-            <a href="#contact">Contact</a>
-            <a href="https://wa.me/233545306995?text=Hello%20ZYZ%20Digital%20Growth.%20I%20would%20like%20to%20make%20an%20enquiry." class="btn btn-purple">Get Started</a>
-        </nav>
-
-    </div>
-</header>
-
-
-<!-- HERO SECTION -->
-
-<section class="hero" id="home">
-    <div class="container">
-        <div class="hero-content">
-
-            <span class="hero-label">YOUR BUSINESS. OUR DIGITAL EXPERTISE.</span>
-
-            <h1>
-                Let's Grow Your Business <span>Digitally.</span>
-            </h1>
-
-            <p>
-                We help businesses build visibility, attract customers and grow
-                through effective social media marketing, content creation
-                and digital advertising.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="https://wa.me/233545306995?text=Hello%20ZYZ%20Digital%20Growth.%20I%20want%20to%20grow%20my%20business." class="btn">
-                    Start Growing <i class="fas fa-arrow-right"></i>
-                </a>
-
-                <a href="#services" class="btn btn-purple">
-                    Explore Services
-                </a>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-
-<!-- TRUST BAR -->
-
-<div class="trust-bar">
-    <div class="container trust-grid">
-
-        <div class="trust-item">
-            <strong>Digital Marketing</strong>
-            <span>Build your online presence</span>
-        </div>
-
-        <div class="trust-item">
-            <strong>Creative Content</strong>
-            <span>Make your brand stand out</span>
-        </div>
-
-        <div class="trust-item">
-            <strong>Business Growth</strong>
-            <span>Reach more potential customers</span>
-        </div>
-
-    </div>
-</div>
-
-
-<!-- ABOUT -->
-
-<section id="about">
-    <div class="container about-grid">
-
-        <div class="about-image">
-            <img
-                src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=85"
-                alt="African business professionals working together"
-                loading="lazy">
-        </div>
-
-        <div class="about-content">
-
-            <span class="hero-label">ABOUT ZYZ DIGITAL GROWTH</span>
-
-            <h2>Helping Businesses Stand Out in the Digital World.</h2>
-
-            <p>
-                At ZYZ Digital Growth, we believe every business deserves
-                the opportunity to be seen, heard and discovered online.
-            </p>
-
-            <p>
-                We provide digital marketing solutions designed to help
-                businesses improve their online presence, connect with
-                potential customers and promote their products and services.
-            </p>
-
-            <ul class="about-points">
-                <li><i class="fas fa-check-circle"></i> Creative digital solutions</li>
-                <li><i class="fas fa-check-circle"></i> Business-focused strategies</li>
-                <li><i class="fas fa-check-circle"></i> Social media visibility</li>
-                <li><i class="fas fa-check-circle"></i> Professional content creation</li>
-            </ul>
-
-            <a href="https://wa.me/233545306995?text=Hello%20ZYZ.%20I%20would%20like%20to%20know%20more%20about%20your%20services." class="btn btn-purple">
-                Talk to Us
-            </a>
-
-        </div>
-
-    </div>
-</section>
-
-
-<!-- SERVICES -->
-
-<section class="services-section" id="services">
-    <div class="container">
-
-        <div class="section-heading">
-            <span>WHAT WE DO</span>
-            <h2>Our Digital Services</h2>
-            <p>
-                Practical digital solutions to help your business attract
-                attention, communicate its value and reach more people.
-            </p>
-        </div>
-
-        <div class="services-grid">
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-chart-line"></i>
-                </div>
-                <h3>Social Media Growth</h3>
-                <p>
-                    Improve your business visibility and build a stronger
-                    presence across social media platforms.
-                </p>
-                <a href="https://wa.me/233545306995?text=Hello.%20I%20am%20interested%20in%20Social%20Media%20Growth.">
-                    Enquire Now <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-video"></i>
-                </div>
-                <h3>Content Creation</h3>
-                <p>
-                    Create attractive promotional content, graphics and
-                    videos that communicate your brand's message.
-                </p>
-                <a href="https://wa.me/233545306995?text=Hello.%20I%20am%20interested%20in%20Content%20Creation.">
-                    Enquire Now <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-bullhorn"></i>
-                </div>
-                <h3>Digital Advertising</h3>
-                <p>
-                    Promote your products and services through targeted
-                    digital advertising campaigns.
-                </p>
-                <a href="https://wa.me/233545306995?text=Hello.%20I%20am%20interested%20in%20Digital%20Advertising.">
-                    Enquire Now <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-lightbulb"></i>
-                </div>
-                <h3>Brand Development</h3>
-                <p>
-                    Build a recognisable business identity with a clear
-                    message and consistent brand presentation.
-                </p>
-                <a href="https://wa.me/233545306995?text=Hello.%20I%20am%20interested%20in%20Brand%20Development.">
-                    Enquire Now <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-bullseye"></i>
-                </div>
-                <h3>Marketing Strategy</h3>
-                <p>
-                    Plan how to reach your target audience and communicate
-                    your products and services effectively.
-                </p>
-                <a href="https://wa.me/233545306995?text=Hello.%20I%20am%20interested%20in%20Marketing%20Strategy.">
-                    Enquire Now <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-chart-pie"></i>
-                </div>
-                <h3>Campaign Monitoring</h3>
-                <p>
-                    Monitor campaign activity and review performance
-                    to identify opportunities for improvement.
-                </p>
-                <a href="https://wa.me/233545306995?text=Hello.%20I%20am%20interested%20in%20Campaign%20Monitoring.">
-                    Enquire Now <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-
-<!-- PACKAGES -->
-
-<section class="pricing-section" id="packages">
-    <div class="container">
-
-        <div class="section-heading">
-            <span>OUR PRICING</span>
-            <h2>Choose Your Growth Package</h2>
-            <p>
-                Select the package that suits your business needs.
-                Contact us to discuss the campaign details before payment.
-            </p>
-        </div>
-
-        <div class="pricing-grid">
-
-            <!-- STARTER -->
-
-            <div class="price-card">
-
-                <h3>Starter</h3>
-
-                <p class="description">
-                    For individuals and small businesses.
-                </p>
-
-                <div class="price">
-                    GH₵1,000
-                    <small>Package price</small>
-                </div>
-
-                <ul class="package-list">
-                    <li><i class="fas fa-check"></i> Campaign setup assistance</li>
-                    <li><i class="fas fa-check"></i> Audience targeting guidance</li>
-                    <li><i class="fas fa-check"></i> Basic campaign monitoring</li>
-                    <li><i class="fas fa-check"></i> Business promotion guidance</li>
-                </ul>
-
-                <a class="btn btn-purple" href="https://wa.me/233545306995?text=Hello%20ZYZ.%20I%20am%20interested%20in%20the%20Starter%20Package%20priced%20at%20GH%E2%82%B51%2C000.">
-                    Enquire Now
-                </a>
-
-            </div>
-
-
-            <!-- GROWTH -->
-
-            <div class="price-card featured">
-
-                <span class="popular">POPULAR CHOICE</span>
-
-                <h3>Growth</h3>
-
-                <p class="description">
-                    For growing businesses and brands.
-                </p>
-
-                <div class="price">
-                    GH₵1,750
-                    <small>Package price</small>
-                </div>
-
-                <ul class="package-list">
-                    <li><i class="fas fa-check"></i> Campaign setup assistance</li>
-                    <li><i class="fas fa-check"></i> Audience targeting guidance</li>
-                    <li><i class="fas fa-check"></i> Campaign monitoring</li>
-                    <li><i class="fas fa-check"></i> Business promotion guidance</li>
-                    <li><i class="fas fa-check"></i> Performance review</li>
-                </ul>
-
-                <a class="btn" href="https://wa.me/233545306995?text=Hello%20ZYZ.%20I%20am%20interested%20in%20the%20Growth%20Package%20priced%20at%20GH%E2%82%B51%2C750.">
-                    Enquire Now
-                </a>
-
-            </div>
-
-
-            <!-- PREMIUM -->
-
-            <div class="price-card">
-
-                <h3>Premium</h3>
-
-                <p class="description">
-                    For established businesses seeking stronger promotion.
-                </p>
-
-                <div class="price">
-                    GH₵2,500
-                    <small>Package price</small>
-                </div>
-
-                <ul class="package-list">
-                    <li><i class="fas fa-check"></i> Campaign setup assistance</li>
-                    <li><i class="fas fa-check"></i> Audience targeting guidance</li>
-                    <li><i class="fas fa-check"></i> Campaign monitoring</li>
-                    <li><i class="fas fa-check"></i> Marketing strategy guidance</li>
-                    <li><i class="fas fa-check"></i> Performance review</li>
-                    <li><i class="fas fa-check"></i> Priority support</li>
-                </ul>
-
-                <a class="btn btn-purple" href="https://wa.me/233545306995?text=Hello%20ZYZ.%20I%20am%20interested%20in%20the%20Premium%20Package%20priced%20at%20GH%E2%82%B52%2C500.">
-                    Enquire Now
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-
-<!-- CONTENT CREATION -->
-
-<section class="content-feature">
-    <div class="container content-grid">
-
-        <div>
-            <img
-                src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1000&q=85"
-                alt="Creative content production workspace"
-                loading="lazy">
-        </div>
-
-        <div class="content-text">
-
-            <span class="hero-label">MAKE YOUR BRAND STAND OUT</span>
-
-            <h2>Professional Content Creation</h2>
-
-            <div class="content-price">GH₵2,700</div>
-
-            <p>
-                Give your business a professional look with creative
-                promotional content designed to capture attention and
-                communicate your message.
-            </p>
-
-            <p>
-                Whether you are promoting a product, launching a service
-                or building your brand, we can help you present your
-                business in a more engaging way.
-            </p>
-
-            <a href="https://wa.me/233545306995?text=Hello%20ZYZ.%20I%20am%20interested%20in%20your%20Content%20Creation%20service%20priced%20at%20GH%E2%82%B52%2C700." class="btn btn-purple">
-                Order Content Creation
-            </a>
-
-        </div>
-
-    </div>
-</section>
-
-
-<!-- WHY CHOOSE US -->
-
-<section>
-    <div class="container">
-
-        <div class="section-heading">
-            <span>WHY ZYZ DIGITAL GROWTH</span>
-            <h2>Your Business Deserves to Be Seen</h2>
-            <p>
-                We focus on helping businesses communicate better,
-                build visibility and make the most of digital opportunities.
-            </p>
-        </div>
-
-        <div class="why-grid">
-
-            <div class="why-card">
-                <h3>Business-Focused</h3>
-                <p>
-                    Our approach starts with understanding what your
-                    business offers and who you want to reach.
-                </p>
-            </div>
-
-            <div class="why-card">
-                <h3>Creative Thinking</h3>
-                <p>
-                    We help present your brand through engaging ideas
-                    and clear promotional messages.
-                </p>
-            </div>
-
-            <div class="why-card">
-                <h3>Growth Mindset</h3>
-                <p>
-                    We believe in reviewing what works and looking
-                    for ways to improve your digital presence.
-                </p>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-
-<!-- CALL TO ACTION -->
-
-<section class="cta">
-    <div class="container">
-
-        <h2>Ready to Take Your Business to the Next Level?</h2>
-
-        <p>
-            Your customers are online. Let's work together to help
-            them discover your business, products and services.
-        </p>
-
-        <a href="https://wa.me/233545306995?text=Hello%20ZYZ%20Digital%20Growth.%20I%20am%20ready%20to%20grow%20my%20business." class="btn">
-            Let's Talk on WhatsApp <i class="fab fa-whatsapp"></i>
-        </a>
-
-    </div>
-</section>
-
-
-<!-- CONTACT -->
-
-<section class="contact-section" id="contact">
-    <div class="container">
-
-        <div class="section-heading">
-            <span>GET IN TOUCH</span>
-            <h2>Let's Talk About Your Business</h2>
-            <p>
-                Have a question or need help choosing a service?
-                Reach out to us today.
-            </p>
-        </div>
-
-        <div class="contact-grid">
-
-            <div class="contact-info">
-
-                <h3>Contact ZYZ Digital Growth</h3>
-
-                <p>
-                    We are ready to discuss your business goals
-                    and help you choose a suitable digital solution.
-                </p>
-
-                <div class="contact-item">
-                    <i class="fab fa-whatsapp"></i>
-                    <div>
-                        <strong>WhatsApp</strong>
-                        <span>0545306995</span>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <i class="fab fa-tiktok"></i>
-                    <div>
-                        <strong>TikTok</strong>
-                        <span>@officialinsuranceman1</span>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <div>
-                        <strong>Location</strong>
-                        <span>Ghana</span>
-                    </div>
-                </div>
-
-            </div>
-
-
-            <div class="contact-box">
-
-                <h3>Start Your Enquiry</h3>
-
-                <p>
-                    Tell us what you need. Our team will be happy
-                    to discuss the next steps with you.
-                </p>
-
-                <a href="https://wa.me/233545306995?text=Hello%20ZYZ%20Digital%20Growth.%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20services." class="btn btn-purple">
-                    <i class="fab fa-whatsapp"></i> Chat With Us
-                </a>
-
-                <br><br>
-
-                <a href="https://www.tiktok.com/@officialinsuranceman1" class="btn" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-tiktok"></i> Follow Us on TikTok
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-
-<!-- FOOTER -->
-
-<footer>
-    <div class="container">
-
-        <div class="footer-grid">
-
-            <div class="footer-brand">
-
-                <a href="#home" class="logo">
-                    ZYZ<span>.</span>
-                    <small>DIGITAL GROWTH</small>
-                </a>
-
-                <p>
-                    Helping businesses grow through digital marketing,
-                    creative content and effective online promotion.
-                    Your business deserves to be seen.
-                </p>
-
-                <div class="social-links">
-
-                    <a href="https://www.tiktok.com/@officialinsuranceman1"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="TikTok">
-                        <i class="fab fa-tiktok"></i>
-                    </a>
-
-                    <a href="https://wa.me/233545306995"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="WhatsApp">
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <div>
-                <h4>Quick Links</h4>
-
-                <ul class="footer-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#services">Our Services</a></li>
-                    <li><a href="#packages">Our Packages</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
-
-
-            <div>
-                <h4>Our Services</h4>
-
-                <ul class="footer-links">
-                    <li><a href="#services">Social Media Growth</a></li>
-                    <li><a href="#services">Content Creation</a></li>
-                    <li><a href="#services">Digital Advertising</a></li>
-                    <li><a href="#services">Brand Development</a></li>
-                    <li><a href="#services">Marketing Strategy</a></li>
-                </ul>
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-            &copy; <span id="year"></span> ZYZ Digital Growth.
-            All Rights Reserved.
-        </div>
-
-    </div>
-</footer>
-
-
-<!-- FLOATING WHATSAPP BUTTON -->
-
-<a href="https://wa.me/233545306995?text=Hello%20ZYZ%20Digital%20Growth.%20I%20visited%20your%20website%20and%20would%20like%20to%20make%20an%20enquiry."
-   class="whatsapp-float"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Chat with ZYZ Digital Growth on WhatsApp">
-
-    <i class="fab fa-whatsapp"></i>
-
-</a>
-
-
-<script>
-const menuToggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
-
-menuToggle.addEventListener('click', function() {
-    navLinks.classList.toggle('active');
-
-    const icon = menuToggle.querySelector('i');
-
-    if (navLinks.classList.contains('active')) {
-        icon.classList.remove('fa-bars');
-        icon.classList.add('fa-times');
-    } else {
-        icon.classList.remove('fa-times');
-        icon.classList.add('fa-bars');
-    }
-});
-
-document.querySelectorAll('.nav-links a').forEach(function(link) {
-    link.addEventListener('click', function() {
-        navLinks.classList.remove('active');
-
-        const icon = menuToggle.querySelector('i');
-        icon.classList.remove('fa-times');
-        icon.classList.add('fa-bars');
-    });
-});
-
-document.getElementById('year').textContent = new Date().getFullYear();
-</script>
-
-</body>
-</html>
