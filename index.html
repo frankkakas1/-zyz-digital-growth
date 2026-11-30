@@ -3,574 +3,1221 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="ZYZ Digital Growth helps businesses grow online through social media management, digital advertising, content creation and marketing strategy.">
-<title>ZYZ Digital Growth | Grow Beyond Limits</title>
+<meta name="theme-color" content="#0b5cff">
+<meta name="description" content="ZYZ Digital Growth helps businesses grow online through social media marketing, content creation, paid advertising and digital strategy.">
+<title>ZYZ Digital Growth | Grow Smarter. Reach Further.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --blue: #1768e8;
-  --navy: #071b3b;
-  --light: #f4f8ff;
-  --white: #ffffff;
-  --text: #263750;
+  --blue:#145bdb;
+  --navy:#071a3d;
+  --ink:#12213d;
+  --muted:#62718b;
+  --pale:#f2f7ff;
+  --line:#e4ebf5;
+  --shadow:0 22px 60px rgba(20,63,130,.12);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"DM Sans",sans-serif;
+  color:var(--ink);
+  background:#fff;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{width:min(1160px,calc(100% - 42px));margin:auto}
+
+.topbar{
+  background:var(--navy);
+  color:#dce8ff;
+  font-size:13px;
+  padding:9px 0;
+  text-align:center;
+}
+.topbar strong{color:#fff}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
 }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  color: var(--text);
-  line-height: 1.7;
-  background: white;
+.nav{
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
 }
 
-a {
-  text-decoration: none;
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-family:Manrope,sans-serif;
+  font-weight:800;
+  font-size:19px;
+  color:var(--navy);
 }
 
-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: rgba(255,255,255,.96);
-  backdrop-filter: blur(12px);
-  padding: 16px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 3px 20px rgba(0,0,0,.06);
+.brand-mark{
+  width:40px;
+  height:40px;
+  border-radius:13px;
+  background:linear-gradient(135deg,var(--blue),#54a3ff);
+  display:grid;
+  place-items:center;
+  color:white;
+  font-weight:800;
+  font-size:17px;
+  box-shadow:0 8px 18px #145bdb40;
 }
 
-.logo {
-  font-size: 25px;
-  font-weight: 900;
-  color: var(--navy);
-  letter-spacing: -1px;
+.brand span small{
+  display:block;
+  color:var(--blue);
+  font:700 9px "DM Sans";
+  letter-spacing:2.2px;
+  margin-top:-4px;
 }
 
-.logo span {
-  color: var(--blue);
+.navlinks{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  font-size:14px;
+  font-weight:600;
+  color:#53627b;
 }
 
-nav {
-  display: flex;
-  align-items: center;
-  gap: 25px;
+.navlinks a:hover{color:var(--blue)}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:13px 21px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:14px;
+  transition:.25s;
+  cursor:pointer;
+  border:0;
 }
 
-nav a {
-  color: var(--navy);
-  font-size: 14px;
-  font-weight: bold;
-  transition: .3s;
+.btn-primary{
+  background:var(--blue);
+  color:white;
+  box-shadow:0 10px 24px #145bdb35;
 }
 
-nav a:hover {
-  color: var(--blue);
+.btn-primary:hover{
+  background:#0849bd;
+  transform:translateY(-2px);
 }
 
-.button {
-  display: inline-block;
-  background: var(--blue);
-  color: white;
-  padding: 14px 25px;
-  border-radius: 7px;
-  font-weight: bold;
-  transition: .3s;
+.btn-light{
+  background:#fff;
+  color:var(--blue);
+  border:1px solid #dce8ff;
 }
 
-.button:hover {
-  background: #084ebd;
-  transform: translateY(-3px);
+.menu-btn{
+  display:none;
+  background:#edf4ff;
+  border:0;
+  border-radius:10px;
+  width:43px;
+  height:43px;
+  font-size:22px;
+  color:var(--navy);
 }
 
-.hero {
-  min-height: 650px;
-  padding: 120px 8%;
-  display: flex;
-  align-items: center;
-  color: white;
-  text-align: left;
-  overflow: hidden;
-  position: relative;
+/* HERO */
+
+.hero{
+  position:relative;
+  padding:82px 0 86px;
   background:
-    radial-gradient(circle at 80% 20%, rgba(38,133,255,.45), transparent 30%),
-    radial-gradient(circle at 15% 90%, rgba(0,190,255,.2), transparent 30%),
-    linear-gradient(120deg, #06142e, #0b3472 60%, #1768e8);
+    radial-gradient(circle at 82% 25%,#e2efff 0,transparent 32%),
+    linear-gradient(180deg,#f8fbff,#fff);
+  overflow:hidden;
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 420px;
-  height: 420px;
-  right: -100px;
-  bottom: -120px;
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: 50%;
-  box-shadow: 0 0 0 45px rgba(255,255,255,.03),
-              0 0 0 90px rgba(255,255,255,.03);
-  animation: float 7s ease-in-out infinite;
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.02fr .98fr;
+  align-items:center;
+  gap:55px;
 }
 
-hero-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--blue);
+  background:#eaf2ff;
+  border:1px solid #dceaff;
+  padding:8px 13px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
 }
 
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(3, 15, 38, 0.88),
-    rgba(3, 25, 60, 0.58)
-  );
-  z-index: 1;
+.eyebrow i{
+  width:7px;
+  height:7px;
+  background:#18b77b;
+  border-radius:50%;
 }
 
-.hero-content {
-  position: relative;
-  z-index: 2;
-}
-  .hero-content {
-  max-width: 780px;
-  position: relative;
-  z-index: 2;
-  animation: appear 1s ease;
+h1,h2,h3{
+  font-family:Manrope,sans-serif;
+  line-height:1.13;
+  letter-spacing:-1.2px;
 }
 
-.tag {
-  display: inline-block;
-  border: 1px solid rgba(255,255,255,.35);
-  padding: 7px 15px;
-  border-radius: 30px;
-  font-size: 13px;
-  margin-bottom: 25px;
-  background: rgba(255,255,255,.08);
+h1{
+  font-size:clamp(42px,5.2vw,66px);
+  color:var(--navy);
+  margin:22px 0 20px;
 }
 
-.hero h1 {
-  font-size: clamp(42px, 6vw, 70px);
-  line-height: 1.12;
-  margin-bottom: 25px;
-  letter-spacing: -2px;
+h1 span{color:var(--blue)}
+
+.hero-copy{
+  font-size:17px;
+  color:var(--muted);
+  max-width:550px;
+  line-height:1.8;
 }
 
-.hero h1 span {
-  color: #83c5ff;
+.hero-actions{
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+  margin:30px 0 28px;
 }
 
-.hero p {
-  font-size: 18px;
-  max-width: 650px;
-  color: #e1edff;
-  margin-bottom: 32px;
+.trust{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#64738c;
+  font-size:13px;
 }
 
-.hero-buttons {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
+.avatars{display:flex;padding-left:5px}
+.avatars b{
+  width:29px;
+  height:29px;
+  border-radius:50%;
+  border:2px solid white;
+  margin-left:-6px;
+  background:linear-gradient(135deg,#b9d8ff,#3679e8);
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-size:10px;
 }
 
-.button-white {
-  background: white;
-  color: var(--navy);
+.hero-visual{
+  position:relative;
+  min-height:490px;
+  display:grid;
+  place-items:center;
 }
 
-.button-white:hover {
-  background: #eaf2ff;
-  color: var(--navy);
+.visual-glow{
+  position:absolute;
+  width:390px;
+  height:390px;
+  background:#dbeaff;
+  border-radius:50%;
 }
 
-section {
-  padding: 90px 8%;
+.main-photo{
+  position:relative;
+  width:min(100%,440px);
+  height:460px;
+  object-fit:cover;
+  object-position:center;
+  border-radius:30px;
+  box-shadow:0 28px 70px #173c7550;
+  border:8px solid white;
 }
 
-.section-heading {
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto 50px;
+.float-card{
+  position:absolute;
+  background:#fff;
+  padding:15px 18px;
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  z-index:3;
+  animation:float 4s ease-in-out infinite;
 }
 
-.section-heading small {
-  color: var(--blue);
-  text-transform: uppercase;
-  font-weight: bold;
-  letter-spacing: 2px;
+.float-card.one{left:-18px;top:75px}
+.float-card.two{right:-15px;bottom:72px;animation-delay:1s}
+
+.float-icon{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:#eaf2ff;
+  color:var(--blue);
+  display:grid;
+  place-items:center;
+  font-size:20px;
 }
 
-.section-heading h2 {
-  font-size: clamp(30px, 4vw, 43px);
-  color: var(--navy);
-  line-height: 1.2;
-  margin: 12px 0;
+.float-card strong{display:block;font-size:17px;color:var(--navy)}
+.float-card small{display:block;color:var(--muted);font-size:11px}
+
+@keyframes float{
+  50%{transform:translateY(-10px)}
 }
 
-.section-heading p {
-  color: #68788e;
+/* HIGHLIGHTS */
+
+.stats{
+  padding:26px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
 }
 
-.services {
-  background: var(--light);
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  text-align:center;
 }
 
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
+.stat strong{
+  display:block;
+  color:var(--blue);
+  font:800 25px Manrope;
 }
 
-.service-card {
-  background: white;
-  padding: 32px 25px;
-  border-radius: 13px;
-  border: 1px solid #e8eef8;
-  box-shadow: 0 8px 30px rgba(15,55,110,.05);
-  transition: .35s;
+.stat span{font-size:12px;color:var(--muted);font-weight:600}
+
+section{padding:92px 0}
+
+.section-head{
+  text-align:center;
+  max-width:690px;
+  margin:0 auto 46px;
 }
 
-.service-card:hover {
-  transform: translateY(-9px);
-  box-shadow: 0 15px 35px rgba(23,104,232,.12);
+.section-head h2{
+  font-size:clamp(30px,4vw,44px);
+  color:var(--navy);
+  margin:15px 0;
 }
 
-.service-icon {
-  width: 58px;
-  height: 58px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: #eaf2ff;
-  color: var(--blue);
-  font-size: 28px;
-  margin-bottom: 22px;
+.section-head p{color:var(--muted);font-size:15px}
+
+/* SERVICES */
+
+.services{background:#f7faff}
+
+.service-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
 }
 
-.service-card h3 {
-  color: var(--navy);
-  font-size: 19px;
-  margin-bottom: 12px;
+.service-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+  transition:.3s;
+  box-shadow:0 8px 24px #1c4c8c08;
 }
 
-.service-card p {
-  color: #68788e;
-  font-size: 14px;
+.service-card:hover{
+  transform:translateY(-7px);
+  box-shadow:var(--shadow);
 }
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: center;
+.service-card img{
+  width:100%;
+  height:185px;
+  object-fit:cover;
 }
 
-.about-box {
-  background: linear-gradient(135deg, #092653, #1768e8);
-  color: white;
-  padding: 50px 40px;
-  border-radius: 18px;
-  min-height: 350px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
+.service-body{padding:24px}
+
+.service-icon{
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  background:#eaf2ff;
+  color:var(--blue);
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  margin-top:-45px;
+  position:relative;
+  border:4px solid white;
 }
 
-.about-box h3 {
-  font-size: 32px;
-  line-height: 1.2;
-  margin-bottom: 15px;
+.service-body h3{
+  font-size:19px;
+  color:var(--navy);
+  margin:15px 0 9px;
+  letter-spacing:-.4px;
 }
 
-.about-box p {
-  color: #e1edff;
+.service-body p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.75;
 }
 
-.about-text h2 {
-  color: var(--navy);
-  font-size: 38px;
-  line-height: 1.2;
-  margin: 12px 0 20px;
+.learn{
+  display:inline-block;
+  color:var(--blue);
+  font-size:13px;
+  font-weight:800;
+  margin-top:17px;
 }
 
-.about-text p {
-  color: #68788e;
-  margin-bottom: 20px;
+/* ABOUT */
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:65px;
 }
 
-.check {
-  margin: 12px 0;
-  font-weight: bold;
-  color: var(--navy);
+.about-image-wrap{position:relative}
+
+.about-image{
+  height:430px;
+  width:100%;
+  object-fit:cover;
+  border-radius:25px;
 }
 
-.check span {
-  color: var(--blue);
-  margin-right: 10px;
+.about-badge{
+  position:absolute;
+  right:-20px;
+  bottom:25px;
+  background:var(--blue);
+  color:white;
+  padding:19px 22px;
+  border-radius:16px;
+  box-shadow:var(--shadow);
 }
 
-.why {
-  background: var(--light);
+.about-badge strong{
+  display:block;
+  font:800 26px Manrope;
 }
 
-.why-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
+.about-badge span{font-size:11px}
+
+.about-copy h2{
+  font-size:clamp(31px,4vw,45px);
+  color:var(--navy);
+  margin:17px 0;
 }
 
-.why-card {
-  background: white;
-  padding: 30px;
-  border-radius: 12px;
-  border: 1px solid #e8eef8;
+.about-copy p{
+  color:var(--muted);
+  font-size:15px;
+  margin-bottom:17px;
 }
 
-.why-card h3 {
-  color: var(--navy);
-  margin-bottom: 10px;
+.check-list{
+  display:grid;
+  gap:12px;
+  margin:24px 0;
 }
 
-.why-card p {
-  color: #68788e;
-  font-size: 14px;
+.check{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  font-size:14px;
+  font-weight:600;
+  color:#34435d;
 }
 
-.cta {
-  background: linear-gradient(120deg, #071b3b, #1768e8);
-  color: white;
-  text-align: center;
-  padding: 85px 8%;
+.check b{
+  flex:none;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:#e6f8f1;
+  color:#0b9b69;
+  display:grid;
+  place-items:center;
+  font-size:12px;
 }
 
-.cta h2 {
-  font-size: clamp(30px, 4vw, 45px);
-  margin-bottom: 15px;
+/* PROCESS */
+
+.process{
+  background:var(--navy);
+  color:#fff;
 }
 
-.cta p {
-  color: #dceaff;
-  margin-bottom: 28px;
+.process .section-head h2{color:#fff}
+.process .section-head p{color:#b8c8e4}
+.process .eyebrow{
+  background:#173567;
+  border-color:#274b82;
+  color:#a9cbff;
 }
 
-.contact {
-  text-align: center;
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
 }
 
-.contact p {
-  color: #68788e;
-  margin-bottom: 25px;
+.step{
+  padding:29px;
+  border:1px solid #29436c;
+  border-radius:18px;
+  background:#0d2752;
 }
 
-footer {
-  background: #06142e;
-  color: white;
-  padding: 35px 8%;
-  text-align: center;
+.step-no{
+  font:800 38px Manrope;
+  color:#6ca8ff;
 }
 
-footer p {
-  color: #b7c7df;
-  font-size: 13px;
-  margin-top: 8px;
+.step h3{font-size:19px;margin:13px 0 9px}
+.step p{font-size:13px;color:#b8c8e4;line-height:1.8}
+
+/* CALL TO ACTION */
+
+.cta{
+  padding:76px 0;
+  background:linear-gradient(120deg,#0d4fc4,#287eff);
+  color:white;
+  text-align:center;
 }
 
-footer a {
-  color: #83c5ff;
+.cta-inner{
+  max-width:720px;
+  margin:auto;
 }
 
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-20px); }
+.cta h2{
+  font-size:clamp(30px,4vw,45px);
+  margin-bottom:15px;
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
+.cta p{
+  color:#e0ecff;
+  margin-bottom:25px;
 }
 
-@media(max-width: 950px) {
-  .service-grid {
-    grid-template-columns: repeat(2, 1fr);
+.cta .btn{background:white;color:var(--blue)}
+
+/* CONTACT */
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:50px;
+  align-items:start;
+}
+
+.contact-copy h2{
+  font-size:40px;
+  color:var(--navy);
+  margin:15px 0;
+}
+
+.contact-copy p{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:22px;
+}
+
+.contact-note{
+  background:#f1f6ff;
+  border:1px solid #dfebff;
+  border-radius:15px;
+  padding:17px;
+  color:#4b5e7c;
+  font-size:13px;
+}
+
+form{
+  background:#fff;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  padding:30px;
+  border-radius:20px;
+}
+
+.form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+label{
+  display:block;
+  font-size:12px;
+  font-weight:800;
+  color:#3d4d68;
+  margin-bottom:7px;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid #dce5f1;
+  border-radius:10px;
+  font:14px "DM Sans";
+  outline:none;
+  margin-bottom:17px;
+  background:#fbfdff;
+  color:var(--ink);
+}
+
+input:focus,select:focus,textarea:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #145bdb16;
+}
+
+textarea{min-height:120px;resize:vertical}
+
+.form-help{
+  font-size:11px;
+  color:#7c8aa1;
+  margin-top:10px;
+}
+
+/* FOOTER */
+
+footer{
+  background:#061633;
+  color:#c3d0e5;
+  padding:48px 0 22px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;
+  gap:45px;
+  padding-bottom:35px;
+}
+
+footer .brand{color:white}
+footer .brand span small{color:#7eb4ff}
+
+footer p{
+  font-size:13px;
+  color:#9fb0cc;
+  margin-top:17px;
+  max-width:330px;
+}
+
+footer h4{
+  color:#fff;
+  margin-bottom:15px;
+  font:700 14px Manrope;
+}
+
+.footer-links{
+  display:grid;
+  gap:10px;
+  font-size:13px;
+  color:#aebed6;
+}
+
+.footer-links a:hover{color:white}
+
+.copyright{
+  border-top:1px solid #1b3154;
+  padding-top:19px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  font-size:11px;
+  color:#8397b8;
+}
+
+/* ANIMATIONS */
+
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width:900px){
+  .hero-grid{gap:25px}
+  .hero-visual{min-height:410px}
+  .main-photo{height:390px}
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{gap:35px}
+  .contact-grid{gap:25px}
+}
+
+@media(max-width:700px){
+  .container{width:min(100% - 32px,560px)}
+  .topbar{font-size:11px}
+  .nav{height:68px}
+  .brand{font-size:16px}
+  .brand-mark{width:36px;height:36px}
+  .menu-btn{display:block}
+
+  .navlinks{
+    display:none;
+    position:absolute;
+    left:16px;
+    right:16px;
+    top:72px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:15px;
+    padding:20px;
+    box-shadow:var(--shadow);
+    flex-direction:column;
+    align-items:stretch;
+    gap:18px;
   }
-  .about-grid {
-    grid-template-columns: 1fr;
+
+  .navlinks.open{display:flex}
+  .navlinks .btn{width:100%}
+
+  .hero{padding:55px 0 60px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-copy{font-size:15px}
+  .hero-visual{min-height:370px;margin-top:10px}
+  .visual-glow{width:300px;height:300px}
+  .main-photo{height:360px;width:min(88%,390px)}
+  .float-card.one{left:0;top:40px}
+  .float-card.two{right:0;bottom:35px}
+
+  .stats-grid{
+    grid-template-columns:repeat(2,1fr);
+    row-gap:23px;
   }
+
+  section{padding:68px 0}
+  .service-grid{grid-template-columns:1fr}
+  .service-card img{height:205px}
+  .about-grid{grid-template-columns:1fr}
+  .about-image{height:330px}
+  .about-badge{right:8px}
+  .steps{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr;gap:0}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .footer-grid>div:first-child{grid-column:1/-1}
+  .copyright{flex-direction:column}
 }
 
-@media(max-width: 650px) {
-  header {
-    padding: 15px 5%;
-    flex-wrap: wrap;
-    gap: 12px;
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  ,:before,*:after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
   }
-  nav {
-    width: 100%;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-  }
-  nav a {
-    font-size: 12px;
-  }
-  .hero {
-    min-height: 570px;
-    padding: 85px 7%;
-  }
-  .hero h1 {
-    letter-spacing: -1px;
-  }
-  .hero p {
-    font-size: 16px;
-  }
-  section {
-    padding: 65px 6%;
-  }
-  .service-grid,
-  .why-grid {
-    grid-template-columns: 1fr;
-  }
-  .about-box {
-    padding: 35px 25px;
-  }
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <a href="#" class="logo">ZYZ<span>.</span> DIGITAL</a>
+<div class="topbar">
+Helping ambitious brands turn online attention into
+<strong>real business growth.</strong>
+</div>
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#services">Services</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<header>
+<div class="container nav">
+
+<a class="brand" href="#home">
+<span class="brand-mark">ZYZ</span>
+<span>ZYZ DIGITAL<small>G R O W T H</small></span>
+</a>
+
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+
+<nav class="navlinks" id="navLinks">
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#about">About</a>
+<a href="#process">How It Works</a>
+<a href="#contact">Contact</a>
+<a class="btn btn-primary" href="#contact">Let's Talk ↗️</a>
+</nav>
+
+</div>
 </header>
 
+<main>
+
+<!-- HERO SECTION -->
+
 <section class="hero" id="home">
-  <video class="hero-video" autoplay muted loop playsinline>
-    <source src="New%20video.mp4" type="video/mp4">
-  </video>
+<div class="container hero-grid">
 
-  <div class="hero-overlay"></div>
+<div class="reveal">
+<div class="eyebrow"><i></i> Digital growth, made practical</div>
 
-  <div class="hero-content">
-    <div class="tag">YOUR DIGITAL GROWTH PARTNER</div>
+<h1>
+Grow your brand.<br>
+<span>Own your space</span> online.
+</h1>
 
-    <h1>Turn Your Online Presence Into
-      <span>Real Business Growth.</span>
-    </h1>
+<p class="hero-copy">
+We help businesses get noticed, connect with the right audience
+and turn digital platforms into powerful tools for growth.
+</p>
 
-    <p>
-      We help ambitious businesses build stronger brands,
-      reach the right audience and grow with smarter digital marketing.
-    </p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#contact">Start Growing →</a>
+<a class="btn btn-light" href="#services">Explore Services</a>
+</div>
 
-    <div class="hero-buttons">
-      <a href="#services" class="button">Explore Our Services</a>
-      <a href="#contact" class="button button-white">Let's Talk</a>
-    </div>
-  </div>
+<div class="trust">
+<div class="avatars">
+<b>Z</b><b>Y</b><b>G</b>
+</div>
+<span>Strategy-led marketing. Creative execution. Measurable focus.</span>
+</div>
+</div>
+
+<div class="hero-visual reveal">
+<div class="visual-glow"></div>
+
+<img class="main-photo"
+src="Png.jpeg"
+alt="ZYZ Digital Growth"
+onerror="this.style.display='none'">
+
+<div class="float-card one">
+<div class="float-icon">↗️</div>
+<div>
+<strong>More visibility</strong>
+<small>Get your brand seen</small>
+</div>
+</div>
+
+<div class="float-card two">
+<div class="float-icon">◎</div>
+<div>
+<strong>Smarter strategy</strong>
+<small>Marketing with purpose</small>
+</div>
+</div>
+
+</div>
+</div>
 </section>
-  <div class="hero-content">
-    <div class="tag">YOUR DIGITAL GROWTH PARTNER</div>
 
-    <h1>Turn Your Online Presence Into <span>Real Business Growth.</span></h1>
+<!-- HIGHLIGHTS -->
 
-    <p>
-      We help ambitious businesses build stronger brands,
-      reach the right audience and grow with smarter digital marketing.
-    </p>
+<div class="stats">
+<div class="container stats-grid">
 
-    <div class="hero-buttons">
-      <a href="#services" class="button">Explore Our Services</a>
-      <a href="#contact" class="button button-white">Let's Talk</a>
-    </div>
-  </div>
-</section>
+<div class="stat">
+<strong>01</strong>
+<span>Clear growth strategy</span>
+</div>
+
+<div class="stat">
+<strong>02</strong>
+<span>Creative content</span>
+</div>
+
+<div class="stat">
+<strong>03</strong>
+<span>Targeted campaigns</span>
+</div>
+
+<div class="stat">
+<strong>04</strong>
+<span>Continuous improvement</span>
+</div>
+
+</div>
+</div>
+
+<!-- SERVICES -->
 
 <section class="services" id="services">
-  <div class="section-heading">
-    <small>What We Do</small>
-    <h2>Digital Solutions That Move Your Business Forward</h2>
-    <p>Practical digital marketing services designed to strengthen your brand and connect you with customers.</p>
-  </div>
+<div class="container">
 
-  <div class="service-grid">
+<div class="section-head reveal">
+<div class="eyebrow">What we do</div>
+<h2>Digital services that move your business forward</h2>
+<p>
+From building your online presence to reaching new customers,
+we bring the right pieces together to help your brand compete.
+</p>
+</div>
 
-    <div class="service-card">
-      <div class="service-icon">◉</div>
-      <h3>Social Media Management</h3>
-      <p>Build a consistent online presence with strategic content, page management and audience engagement.</p>
-    </div>
+<div class="service-grid">
 
-    <div class="service-card">
-      <div class="service-icon">↗️</div>
-      <h3>Paid Advertising</h3>
-      <p>Reach potential customers through carefully planned and managed digital advertising campaigns.</p>
-    </div>
+<article class="service-card reveal">
+<img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=85" alt="Social media apps" loading="lazy">
+<div class="service-body">
+<div class="service-icon">◎</div>
+<h3>Social Media Growth</h3>
+<p>Build a stronger presence across platforms with a consistent strategy designed to grow awareness, engagement and community.</p>
+<a class="learn" href="#contact">Discuss this service →</a>
+</div>
+</article>
 
-    <div class="service-card">
-      <div class="service-icon">✦</div>
-      <h3>Content Creation</h3>
-      <p>Create engaging visual and written content that communicates your brand message effectively.</p>
-    </div>
+<article class="service-card reveal">
+<img src="https://images.unsplash.com/photo-1557838923-2985c318be48?auto=format&fit=crop&w=900&q=85" alt="Marketing campaign planning" loading="lazy">
+<div class="service-body">
+<div class="service-icon">◈</div>
+<h3>Paid Advertising</h3>
+<p>Reach the people who matter through focused advertising campaigns on platforms such as Facebook, Instagram and TikTok.</p>
+<a class="learn" href="#contact">Discuss this service →</a>
+</div>
+</article>
 
-    <div class="service-card">
-      <div class="service-icon">◎</div>
-      <h3>Growth Strategy</h3>
-      <p>Develop a clearer digital marketing direction with strategies built around your business goals.</p>
-    </div>
+<article class="service-card reveal">
+<img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=85" alt="Video production" loading="lazy">
+<div class="service-body">
+<div class="service-icon">▶️</div>
+<h3>Content Creation</h3>
+<p>Create compelling visuals and short-form videos that communicate your value and give your audience a reason to engage.</p>
+<a class="learn" href="#contact">Discuss this service →</a>
+</div>
+</article>
 
-  </div>
+<article class="service-card reveal">
+<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85" alt="Digital analytics" loading="lazy">
+<div class="service-body">
+<div class="service-icon">▥</div>
+<h3>Digital Strategy</h3>
+<p>Make better marketing decisions with practical planning, audience insights, platform selection and clear campaign goals.</p>
+<a class="learn" href="#contact">Discuss this service →</a>
+</div>
+</article>
+
+<article class="service-card reveal">
+<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="Creative business workspace" loading="lazy">
+<div class="service-body">
+<div class="service-icon">✦</div>
+<h3>Brand Visibility</h3>
+<p>Present your business professionally and consistently so customers can recognise your brand and understand what you offer.</p>
+<a class="learn" href="#contact">Discuss this service →</a>
+</div>
+</article>
+
+<article class="service-card reveal">
+<img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85" alt="Team collaboration" loading="lazy">
+<div class="service-body">
+<div class="service-icon">▣</div>
+<h3>Social Media Management</h3>
+<p>Keep your channels active and organised with content planning, publishing support and audience-focused management.</p>
+<a class="learn" href="#contact">Discuss this service →</a>
+</div>
+</article>
+
+</div>
+</div>
 </section>
+
+<!-- ABOUT -->
 
 <section id="about">
-  <div class="about-grid">
+<div class="container about-grid">
 
-    <div class="about-box">
-      <h3>Your Brand Deserves More Than Just Visibility.</h3>
-      <p>It deserves a digital strategy that helps it stand out, connect and grow.</p>
-    </div>
+<div class="about-image-wrap reveal">
+<img class="about-image"
+src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85"
+alt="Creative professionals collaborating"
+loading="lazy">
 
-    <div class="about-text">
-      <small style="color:#1768e8;font-weight:bold;letter-spacing:2px;">ABOUT ZYZ</small>
-      <h2>We Help Businesses Grow With Purpose.</h2>
-      <p>
-        At ZYZ Digital Growth, we believe that every business deserves
-        an opportunity to be seen and heard online.
-      </p>
-      <p>
-        Our approach combines creativity, digital strategy and
-        purposeful marketing to help businesses strengthen their
-        online presence and reach more potential customers.
-      </p>
+<div class="about-badge">
+<strong>Think bigger.</strong>
+<span>Build with purpose.</span>
+</div>
+</div>
 
-      <div class="check"><span>✓</span> Strategic digital solutions</div>
-      <div class="check"><span>✓</span> Creative brand communication</div>
-      <div class="check"><span>✓</span> Business-focused marketing</div>
-    </div>
+<div class="about-copy reveal">
+<div class="eyebrow">About ZYZ</div>
 
-  </div>
+<h2>Good marketing is more than just being online.</h2>
+
+<p>
+ZYZ Digital Growth is focused on helping businesses use digital
+platforms with purpose. We combine creative ideas, practical
+strategy and digital tools to help brands communicate better
+and reach more of the right people.
+</p>
+
+<p>
+Whether you are building a new brand or looking to improve an
+existing online presence, we work towards solutions that fit
+your goals and your audience.
+</p>
+
+<div class="check-list">
+<div class="check"><b>✓</b><span>Strategy built around your business objectives</span></div>
+<div class="check"><b>✓</b><span>Creative content that communicates clearly</span></div>
+<div class="check"><b>✓</b><span>Campaign thinking focused on the right audience</span></div>
+</div>
+
+<a class="btn btn-primary" href="#contact">Work With Us ↗️</a>
+</div>
+
+</div>
 </section>
 
-<section class="why">
-  <div class="section-heading">
-    <small>Why Choose Us</small>
-    <h2>Growth Starts With the Right Strategy</h2>
-    <p>We focus on helping yo…
+<!-- PROCESS -->
+
+<section class="process" id="process">
+<div class="container">
+
+<div class="section-head reveal">
+<div class="eyebrow">Our approach</div>
+<h2>A simple process. A focused direction.</h2>
+<p>We start by understanding your business, then build a digital approach around what you want to achieve.</p>
+</div>
+
+<div class="steps">
+
+<div class="step reveal">
+<div class="step-no">01</div>
+<h3>Understand</h3>
+<p>We learn about your business, audience, current digital presence and the results you want to work towards.</p>
+</div>
+
+<div class="step reveal">
+<div class="step-no">02</div>
+<h3>Plan & Create</h3>
+<p>We recommend a practical approach, develop the content or campaign direction and align the work with your goals.</p>
+</div>
+
+<div class="step reveal">
+<div class="step-no">03</div>
+<h3>Launch & Improve</h3>
+<p>We put the agreed work into action, review what is happening and identify opportunities to improve.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+<div class="container cta-inner reveal">
+<h2>Your next customer could be online right now.</h2>
+<p>Let's make sure your brand is showing up with the right message, in the right places.</p>
+<a class="btn" href="#contact">Let's Build Your Growth Plan →</a>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container contact-grid">
+
+<div class="contact-copy reveal">
+<div class="eyebrow">Get in touch</div>
+<h2>Let's talk about your growth.</h2>
+
+<p>
+Tell us a little about your business and what you want to achieve.
+We'll use the details to understand how we may be able to help.
+</p>
+
+<div class="contact-note">
+<strong>What happens next?</strong><br>
+Send your enquiry using the form. Your email app will open
+with your message ready to send.
+</div>
+</div>
+
+<form class="reveal" id="contactForm">
+
+<div class="form-row">
+<div>
+<label for="name">Your name</label>
+<input id="name" name="name" placeholder="Full name" required>
+</div>
+
+<div>
+<label for="business">Business name</label>
+<input id="business" name="business" placeholder="Your business">
+</div>
+</div>
+
+<div class="form-row">
+<div>
+<label for="email">Email address</label>
+<input id="email" name="email" type="email" placeholder="you@example.com" required>
+</div>
+
+<div>
+<label for="service">Service you need</label>
+<select id="service" name="service" required>
+<option value="">Choose a service</option>
+<option>Social Media Growth</option>
+<option>Paid Advertising</option>
+<option>Content Creation</option>
+<option>Digital Strategy</option>
+<option>Brand Visibility</option>
+<option>Social Media Management</option>
+<option>Not sure yet</option>
+</select>
+</div>
+</div>
+
+<label for="message">Tell us about your goals</label>
+<textarea id="message" name="message" placeholder="What would you like to achieve?" required></textarea>
+
+<button class="btn btn-primary" type="submit">Prepare My Enquiry ↗️</button>
+
+<p class="form-help">
+This form prepares an email on your device; it does not submit
+or store your details on this website.
+</p>
+
+</form>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+<a class="brand" href="#home">
+<span class="brand-mark">ZYZ</span>
+<span>ZYZ DIGITAL<small>G R O W T H</small></span>
+</a>
+
+<p>
+Helping ambitious businesses build visibility, connect with
+audiences and grow with purpose in the digital space.
+</p>
+</div>
+
+<div>
+<h4>Explore</h4>
+<div class="footer-links">
+<a href="#home">Home</a>
+<a href="#services">Our Services</a>
+<a href="#about">About Us</a>
+<a href="#process">How It Works</a>
+</div>
+</div>
+
+<div>
+<h4>Get Started</h4>
+<div class="footer-links">
+<a href="#contact">Make an Enquiry</a>
+<a href="#contact">Discuss a Project</a>
+<a href="#services">Explore Services</a>
+</div>
+</div>
+
+</div>
+
+<div class="copyright">
+<span>© <span id="year"></span> ZYZ Digital Growth. All rights reserved.</span>
+<span>Grow smarter. Reach further.</span>
+</div>
+
+</div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.textContent = open ? '×' : '☰';
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.textContent = '☰';
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.12});
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const data = new FormData(this);
+
+  const subject = encodeURIComponent('Enquiry for ZYZ Digital Growth');
+
+  const body = encodeURIComponent(
+    'Name: ' + data.get('name') + '\n' +
+    'Business: ' + (data.get('business') || 'Not provided') + '\n' +
+    'Email: ' + data.get('email') + '\n' +
+    'Service: ' + data.get('service') + '\n\n' +
+    'Goals / message:\n' + data.get('message')
+  );
+
+  window.location.href =
+    'mailto:hello@zyzdigitalgrowth.com?subject=' +
+    subject + '&body=' + body;
+});
+</script>
+
+</body>
+</html>
