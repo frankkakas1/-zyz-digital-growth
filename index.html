@@ -9,19 +9,11 @@
 <meta name="description" content="ZYZ Digital Growth helps businesses, creators and entrepreneurs grow through digital marketing, social media promotion and creative services.">
 
 <style>
-
 * {
 margin:0;
 padding:0;
 box-sizing:border-box;
 scroll-behavior:smooth;
-}
-
-body {
-font-family:Arial, sans-serif;
-color:#10213d;
-background:#fff;
-line-height:1.6;
 }
 
 :root {
@@ -31,11 +23,21 @@ line-height:1.6;
 --white:#fff;
 }
 
+body {
+font-family:Arial,sans-serif;
+color:#10213d;
+background:white;
+line-height:1.6;
+overflow-x:hidden;
+}
+
 .container {
 width:90%;
 max-width:1200px;
 margin:auto;
 }
+
+/* HEADER */
 
 header {
 background:white;
@@ -50,6 +52,7 @@ nav {
 display:flex;
 justify-content:space-between;
 align-items:center;
+gap:15px;
 }
 
 .logo {
@@ -72,7 +75,7 @@ color:#777;
 nav ul {
 display:flex;
 list-style:none;
-gap:25px;
+gap:23px;
 }
 
 nav ul a {
@@ -96,7 +99,6 @@ text-decoration:none;
 font-weight:bold;
 transition:.3s;
 border:none;
-cursor:pointer;
 }
 
 .btn:hover {
@@ -137,7 +139,7 @@ color:#e1edff;
 
 .hero-image img {
 width:100%;
-max-height:420px;
+height:420px;
 object-fit:cover;
 border-radius:20px;
 box-shadow:0 20px 50px #0005;
@@ -146,18 +148,18 @@ animation:float 4s ease-in-out infinite;
 
 @keyframes float {
 0%,100% {transform:translateY(0)}
-50% {transform:translateY(-12px)}
+50% {transform:translateY(-10px)}
 }
 
-/* SECTIONS */
+/* GENERAL SECTIONS */
 
 section {
-padding:75px 0;
+padding:80px 0;
 }
 
 .section-title {
 text-align:center;
-margin-bottom:40px;
+margin-bottom:45px;
 }
 
 .section-title h2 {
@@ -179,13 +181,13 @@ background:#f5f9ff;
 .service-grid {
 display:grid;
 grid-template-columns:repeat(3,1fr);
-gap:22px;
+gap:25px;
 }
 
 .service-card {
 background:white;
-padding:30px 23px;
-border-radius:15px;
+border-radius:16px;
+overflow:hidden;
 border:1px solid #e3ebf7;
 box-shadow:0 8px 25px #00000008;
 transition:.3s;
@@ -196,19 +198,34 @@ transform:translateY(-8px);
 box-shadow:0 15px 35px #1264d825;
 }
 
-.service-card .icon {
-font-size:38px;
-margin-bottom:15px;
+.service-card img {
+width:100%;
+height:210px;
+object-fit:cover;
+display:block;
+}
+
+.service-info {
+padding:23px;
 }
 
 .service-card h3 {
 color:var(--navy);
 margin-bottom:10px;
+font-size:19px;
 }
 
 .service-card p {
 color:#66758c;
 font-size:14px;
+margin-bottom:15px;
+}
+
+.service-link {
+color:var(--blue);
+font-size:14px;
+font-weight:bold;
+text-decoration:none;
 }
 
 /* ABOUT */
@@ -216,18 +233,26 @@ font-size:14px;
 .about-content {
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:40px;
+gap:45px;
 align-items:center;
 }
 
 .about-content img {
 width:100%;
-border-radius:15px;
+height:380px;
+object-fit:cover;
+border-radius:18px;
+box-shadow:0 15px 35px #0002;
 }
 
 .about-content h2 {
 font-size:35px;
 color:var(--navy);
+margin-bottom:18px;
+}
+
+.about-content p {
+color:#66758c;
 margin-bottom:15px;
 }
 
@@ -240,23 +265,34 @@ background:#f5f9ff;
 .steps {
 display:grid;
 grid-template-columns:repeat(3,1fr);
-gap:20px;
+gap:22px;
 }
 
 .step {
 background:white;
-padding:28px;
-border-radius:12px;
+padding:30px;
+border-radius:14px;
 border:1px solid #e3ebf7;
+transition:.3s;
+}
+
+.step:hover {
+transform:translateY(-5px);
 }
 
 .step strong {
-font-size:30px;
+font-size:32px;
 color:var(--blue);
 }
 
 .step h3 {
 margin:10px 0;
+color:var(--navy);
+}
+
+.step p {
+font-size:14px;
+color:#66758c;
 }
 
 /* PAYMENTS */
@@ -270,11 +306,12 @@ margin-top:25px;
 }
 
 .payment {
-padding:17px 25px;
+padding:18px 28px;
 background:#f0f6ff;
 border-radius:10px;
 font-weight:bold;
 color:var(--navy);
+border:1px solid #dceaff;
 }
 
 /* CONTACT */
@@ -292,6 +329,7 @@ margin-bottom:15px;
 
 .contact p {
 margin-bottom:25px;
+color:#e1edff;
 }
 
 .contact .btn {
@@ -324,10 +362,15 @@ border-radius:50%;
 display:flex;
 justify-content:center;
 align-items:center;
-font-size:30px;
 text-decoration:none;
 box-shadow:0 5px 20px #0004;
 animation:pulse 2s infinite;
+}
+
+.whatsapp svg {
+width:34px;
+height:34px;
+fill:white;
 }
 
 @keyframes pulse {
@@ -336,12 +379,59 @@ animation:pulse 2s infinite;
 100% {box-shadow:0 0 0 0 #25D36600}
 }
 
+/* TABLET */
+
+@media(max-width:900px) {
+
+nav ul {
+gap:12px;
+}
+
+nav ul a {
+font-size:12px;
+}
+
+.hero-content {
+gap:25px;
+}
+
+.service-grid {
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
 /* MOBILE */
 
-@media(max-width:800px) {
+@media(max-width:650px) {
+
+header {
+padding:13px 0;
+}
+
+nav {
+flex-wrap:wrap;
+}
 
 nav ul {
 display:none;
+}
+
+.logo {
+font-size:17px;
+}
+
+.logo small {
+font-size:8px;
+}
+
+nav .btn {
+padding:10px 13px;
+font-size:12px;
+}
+
+.hero {
+padding:55px 0;
 }
 
 .hero-content,
@@ -349,36 +439,58 @@ display:none;
 grid-template-columns:1fr;
 }
 
-.service-grid {
-grid-template-columns:1fr 1fr;
-}
-
-.steps {
-grid-template-columns:1fr;
-}
-
-.hero {
-padding:55px 0;
-}
-
-}
-
-@media(max-width:520px) {
-
-.service-grid {
-grid-template-columns:1fr;
-}
-
 .hero h1 {
 font-size:40px;
+}
+
+.hero p {
+font-size:15px;
+}
+
+.hero-image img {
+height:260px;
+}
+
+section {
+padding:60px 0;
 }
 
 .section-title h2 {
 font-size:29px;
 }
 
+.service-grid {
+grid-template-columns:1fr;
 }
 
+.service-card img {
+height:230px;
+}
+
+.about-content img {
+height:260px;
+}
+
+.about-content h2 {
+font-size:29px;
+}
+
+.steps {
+grid-template-columns:1fr;
+}
+
+.contact h2 {
+font-size:29px;
+}
+
+.whatsapp {
+width:58px;
+height:58px;
+bottom:17px;
+right:15px;
+}
+
+}
 </style>
 </head>
 
@@ -409,10 +521,14 @@ ZYZ <span>DIGITAL GROWTH</span>
 
 <main>
 
+<!-- HERO -->
+
 <section class="hero" id="home">
+
 <div class="container hero-content">
 
 <div>
+
 <h1>
 Make Your Brand
 <span>Impossible To Ignore.</span>
@@ -422,138 +538,288 @@ Make Your Brand
 We help businesses, entrepreneurs and content creators grow their online presence through digital marketing, social media promotion and creative solutions.
 </p>
 
-<a href="#services" class="btn">Explore Our Services →</a>
+<a href="#services" class="btn">
+Explore Our Services →
+</a>
+
 </div>
 
 <div class="hero-image">
-<img src="Png.jpeg" alt="ZYZ Digital Growth">
+
+<img
+src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1100&q=85"
+alt="Digital marketing analytics and business growth"
+fetchpriority="high">
+
 </div>
 
 </div>
+
 </section>
+
+<!-- SERVICES -->
 
 <section class="services" id="services">
 
 <div class="container">
 
 <div class="section-title">
+
 <h2>Our Digital Services</h2>
-<p>Everything you need to grow your digital presence.</p>
+
+<p>
+Everything you need to grow your digital presence.
+</p>
+
 </div>
 
 <div class="service-grid">
 
 <div class="service-card">
-<div class="icon">🎵</div>
+
+<img
+src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=85"
+alt="Social media and TikTok promotion"
+loading="lazy">
+
+<div class="service-info">
+
 <h3>TikTok Promotion</h3>
-<p>Promote eligible videos, improve visibility and reach audiences interested in your content.</p>
+
+<p>
+Promote eligible videos, improve visibility and reach audiences interested in your content.
+</p>
+
+<a class="service-link" href="https://wa.me/233545306995?text=Hello%20ZYZ%20Digital%20Growth.%20I%20am%20interested%20in%20TikTok%20Promotion." target="_blank">
+Enquire Now →
+</a>
+
+</div>
 </div>
 
 <div class="service-card">
-<div class="icon">📸</div>
+
+<img
+src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=800&q=85"
+alt="Instagram marketing and social media content"
+loading="lazy">
+
+<div class="service-info">
+
 <h3>Instagram Marketing</h3>
-<p>Build your brand through Instagram advertising, Reels strategy and creative campaigns.</p>
+
+<p>
+Build your brand through Instagram advertising, Reels strategy and creative campaigns.
+</p>
+
+<a class="service-link" href="https://wa.me/233545306995?text=Hello%20ZYZ%20Digital%20Growth.%20I%20am%20interested%20in%20Instagram%20Marketing." target="_blank">
+Enquire Now →
+</a>
+
+</div>
 </div>
 
 <div class="service-card">
-<div class="icon">📘</div>
+
+<img
+src="https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?auto=format&fit=crop&w=800&q=85"
+alt="Facebook advertising and digital promotion"
+loading="lazy">
+
+<div class="service-info">
+
 <h3>Facebook Advertising</h3>
-<p>Reach potential customers and promote your business with targeted advertising.</p>
+
+<p>
+Reach potential customers and promote your business with targeted advertising.
+</p>
+
+<a class="service-link" href="https://wa.me/233545306995?text=Hello%20ZYZ%20Digital%20Growth.%20I%20am%20interested%20in%20Facebook%20Advertising." target="_blank">
+Enquire Now →
+</a>
+
+</div>
 </div>
 
 <div class="service-card">
-<div class="icon">▶️</div>
+
+<img
+src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=800&q=85"
+alt="YouTube video production and promotion"
+loading="lazy">
+
+<div class="service-info">
+
 <h3>YouTube Promotion</h3>
-<p>Give your videos and channel better discoverability through legitimate promotion.</p>
+
+<p>
+Give your videos and channel better discoverability through legitimate promotion.
+</p>
+
+<a class="service-link" href="https://wa.me/233545306995?text=Hello%20ZYZ%20Digital%20Growth.%20I%20am%20interested%20in%20YouTube%20Promotion." target="_blank">
+Enquire Now →
+</a>
+
+</div>
 </div>
 
 <div class="service-card">
-<div class="icon">🎬</div>
+
+<img
+src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=800&q=85"
+alt="Creative video production and content creation"
+loading="lazy">
+
+<div class="service-info">
+
 <h3>Content Creation</h3>
-<p>Professional video editing, creative concepts and social media content.</p>
+
+<p>
+Professional video editing, creative concepts and social media content.
+</p>
+
+<a class="service-link" href="https://wa.me/233545306995?text=Hello%20ZYZ%20Digital%20Growth.%20I%20am%20interested%20in%20Content%20Creation." target="_blank">
+Enquire Now →
+</a>
+
+</div>
 </div>
 
 <div class="service-card">
-<div class="icon">🚀</div>
+
+<img
+src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=85"
+alt="Social media management and marketing team"
+loading="lazy">
+
+<div class="service-info">
+
 <h3>Social Media Management</h3>
-<p>Social media planning, posting support and performance monitoring.</p>
+
+<p>
+Social media planning, posting support and performance monitoring.
+</p>
+
+<a class="service-link" href="https://wa.me/233545306995?text=Hello%20ZYZ%20Digital%20Growth.%20I%20am%20interested%20in%20Social%20Media%20Management." target="_blank">
+Enquire Now →
+</a>
+
+</div>
 </div>
 
 </div>
 </div>
+
 </section>
+
+<!-- ABOUT -->
 
 <section id="about">
 
 <div class="container about-content">
 
 <div>
+
 <h2>We Help Your Business Grow.</h2>
 
 <p>
 At ZYZ Digital Growth, we believe every business deserves an opportunity to be seen.
-
-Our goal is to provide practical digital solutions that help individuals, entrepreneurs and companies build stronger online brands.
 </p>
 
-<br>
+<p>
+Our goal is to provide practical digital solutions that help individuals, entrepreneurs and companies build stronger online brands.
+</p>
 
 <p>
 Whether you are starting a new business, growing an existing brand or promoting your content, we are ready to help you take the next step.
 </p>
 
-<br>
-
 <a href="#contact" class="btn">Work With Us</a>
+
 </div>
 
 <div>
-<img src="Png.jpeg" alt="ZYZ Digital Growth brand">
+
+<img
+src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85"
+alt="Digital growth team collaborating"
+loading="lazy">
+
 </div>
 
 </div>
+
 </section>
+
+<!-- PROCESS -->
 
 <section class="process">
 
 <div class="container">
 
 <div class="section-title">
+
 <h2>How It Works</h2>
+
 <p>Getting started with us is simple.</p>
+
 </div>
 
 <div class="steps">
 
 <div class="step">
+
 <strong>01</strong>
+
 <h3>Choose Your Service</h3>
-<p>Select the digital service that matches your business goals.</p>
+
+<p>
+Select the digital service that matches your business goals.
+</p>
+
 </div>
 
 <div class="step">
+
 <strong>02</strong>
+
 <h3>Contact Our Team</h3>
-<p>Tell us what you need and receive a suitable service plan and quotation.</p>
+
+<p>
+Tell us what you need and receive a suitable service plan and quotation.
+</p>
+
 </div>
 
 <div class="step">
+
 <strong>03</strong>
+
 <h3>Start Growing</h3>
-<p>Approve your plan and let us help you move your brand forward.</p>
+
+<p>
+Approve your plan and let us help you move your brand forward.
+</p>
+
 </div>
 
 </div>
 </div>
+
 </section>
+
+<!-- PAYMENTS -->
 
 <section id="payments">
 
 <div class="container">
 
 <div class="section-title">
+
 <h2>Convenient Payment Options</h2>
+
 <p>Our planned Ghana mobile money payment channels.</p>
+
 </div>
 
 <div class="payment-options">
@@ -567,11 +833,16 @@ Whether you are starting a new business, growing an existing brand or promoting 
 </div>
 
 <p style="text-align:center;margin-top:20px;color:#777;font-size:12px">
+
 Mobile money checkout will be activated after payment-provider merchant setup.
+
 </p>
 
 </div>
+
 </section>
+
+<!-- CONTACT -->
 
 <section class="contact" id="contact">
 
@@ -584,14 +855,20 @@ Let's discuss your business and find the right digital growth solution.
 </p>
 
 <a class="btn"
-href="https://wa.me/233545306995?text=Hello%20ZYZ%20Digital%20Growth.%20I%20would%20like%20to%20enquire%20about%20your%20services.">
+href="https://wa.me/233545306995?text=Hello%20ZYZ%20Digital%20Growth.%20I%20would%20like%20to%20enquire%20about%20your%20services."
+target="_blank">
+
 Chat With Us On WhatsApp
+
 </a>
 
 </div>
+
 </section>
 
 </main>
+
+<!-- FOOTER -->
 
 <footer>
 
@@ -601,11 +878,18 @@ Chat With Us On WhatsApp
 
 </footer>
 
+<!-- WHATSAPP FLOATING BUTTON -->
+
 <a class="whatsapp"
 href="https://wa.me/233545306995?text=Hello%20ZYZ%20Digital%20Growth.%20I%20need%20your%20services."
 target="_blank"
+rel="noopener noreferrer"
 aria-label="Chat with us on WhatsApp">
-☏
+
+<svg viewBox="0 0 32 32" aria-hidden="true">
+<path d="M16.02 3C8.85 3 3.02 8.82 3.02 16c0 2.3.61 4.55 1.77 6.54L3 29l6.62-1.74A12.94 12.94 0 0 0 16.02 29C23.19 29 29 23.17 29 16S23.19 3 16.02 3zm0 23.8c-2.04 0-4.04-.55-5.78-1.6l-.42-.25-3.93 1.03 1.05-3.83-.27-.44A10.76 10.76 0 0 1 5.01 16c0-6.08 4.94-11.02 11.01-11.02S27.03 9.92 27.03 16s-4.94 10.8-11.01 10.8zm6.05-8.24c-.33-.17-1.94-.96-2.24-1.07-.3-.11-.52-.17-.74.17-.22.33-.85 1.07-1.04 1.29-.19.22-.38.25-.71.08-.33-.17-1.4-.52-2.67-1.66-.99-.88-1.66-1.96-1.85-2.29-.19-.33-.02-.51.14-.67.15-.15.33-.39.5-.58.16-.19.22-.33.33-.55.11-.22.06-.41-.03-.58-.08-.17-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.58.08-.88.41-.3.33-1.15 1.12-1.15 2.73 0 1.61 1.18 3.17 1.34 3.39.16.22 2.32 3.54 5.63 4.97.79.34 1.41.55 1.9.71.8.25 1.52.22 2.09.13.64-.1 1.94-.8 2.21-1.57.28-.77.28-1.43.2-1.57-.08-.14-.3-.22-.63-.39z"/>
+</svg>
+
 </a>
 
 </body>
